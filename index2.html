@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C7th live music band</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 50%, #e0f2fe 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(90deg, #fed7aa 0%, #fef08a 50%, #bae6fd 100%);
+      border-bottom: 4px solid #f59e0b;
+      padding: 28px 16px 32px;
+      text-align: center;
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-width: 780px;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #334155;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      background: #ffffff;
+      color: #dc2626;
+      border: 2px solid #f97316;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-open {
+      flex: 1;
+      text-align: center;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-open:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-dl {
+      text-align: center;
+      background: #f1f5f9;
+      color: #334155;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-dl:hover {
+      background: #e2e8f0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-banner" src="Web%20image.jpeg" alt="C7th Live Music Band" />
+    <h1>C7th live music band</h1>
+    <p>Mathugama • Official Band Chord Sheets &amp; Notations Portal</p>
+
+    <div class="tab-buttons">
+      <button class="tab-btn active" id="btnChords" type="button" onclick="switchSection('chords')">
+        Chord sheets
+      </button>
+      <button class="tab-btn" id="btnNotations" type="button" onclick="switchSection('notations')">
+        Notations
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CHORD SHEETS SECTION (9) -->
+    <section id="chordsSection">
+      <h2 class="section-heading">Chord sheets (PDF)</h2>
+      <p class="section-sub">
+        පහත ඕනෑම collection එකක් click කර කෙළින්ම සම්පූර්ණ PDF file එක open කරගන්න හෝ download කරගන්න.
+      </p>
+      <div class="grid" id="chordsGrid"></div>
+    </section>
+
+    <!-- NOTATIONS SECTION (4) -->
+    <section id="notationsSection" class="hidden">
+      <h2 class="section-heading">Notations (PDF)</h2>
+      <p class="section-sub">
+        පහත ඕනෑම Notation collection එකක් click කර කෙළින්ම සම්පූර්ණ PDF file එක open කරගන්න හෝ download කරගන්න.
+      </p>
+      <div class="grid" id="notationsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const chordSheets = [
+      { title: "All Duets", file: "All Duets.pdf", info: "All Duets.pdf • Chord Sheet" },
+      { title: "Binula's Songs", file: "Binula's Songs.pdf", info: "Binula's Songs.pdf • Chord Sheet" },
+      { title: "Dinithi's Songs", file: "Dinithi's Songs.pdf", info: "Dinithi's Songs.pdf • Chord Sheet" },
+      { title: "Ganula's Songs", file: "Ganula's Songs.pdf", info: "Ganula's Songs.pdf • Chord Sheet" },
+      { title: "Imayanga's Songs", file: "Imayanga's Songs.pdf", info: "Imayanga's Songs.pdf • Chord Sheet" },
+      { title: "Irushi's Songs", file: "Irushi's Songs.pdf", info: "Irushi's Songs.pdf • Chord Sheet" },
+      { title: "Lisath's Songs", file: "Lisath's Songs.pdf", info: "Lisath's Songs.pdf • Chord Sheet" },
+      { title: "Mihin's Songs", file: "Mihin's Songs.pdf", info: "Mihin's Songs.pdf • Chord Sheet" },
+      { title: "Osandi's Songs", file: "Osandi's Songs.pdf", info: "Osandi's Songs.pdf • Chord Sheet" }
+    ];
+
+    const notationsList = [
+      { title: "Binula's Songs Nt", file: "Binula's Songs Nt.pdf", info: "Binula's Songs Nt.pdf • Notations" },
+      { title: "Ganula's Songs Nt", file: "Ganula's Songs Nt.pdf", info: "Ganula's Songs Nt.pdf • Notations" },
+      { title: "Lisath's Songs Nt", file: "Lisath's Songs Nt.pdf", info: "Lisath's Songs Nt.pdf • Notations" },
+      { title: "Osandi's Songs Nt", file: "Osandi's Songs Nt.pdf", info: "Osandi's Songs Nt.pdf • Notations" }
+    ];
+
+    function renderCards(items, containerId) {
+      const container = document.getElementById(containerId);
+      items.forEach((item) => {
+        const encodedUrl = encodeURI(item.file);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <h2>${item.title}</h2>
+            <span class="pill">${item.info}</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-open" href="${encodedUrl}" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            <a class="btn-dl" href="${encodedUrl}" download="${item.file}">Download</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function switchSection(section) {
+      const chordsSec = document.getElementById("chordsSection");
+      const notationsSec = document.getElementById("notationsSection");
+      const btnChords = document.getElementById("btnChords");
+      const btnNotations = document.getElementById("btnNotations");
+
+      if (section === "notations") {
+        chordsSec.classList.add("hidden");
+        notationsSec.classList.remove("hidden");
+        btnChords.classList.remove("active");
+        btnNotations.classList.add("active");
+      } else {
+        notationsSec.classList.add("hidden");
+        chordsSec.classList.remove("hidden");
+        btnNotations.classList.remove("active");
+        btnChords.classList.add("active");
+      }
+    }
+
+    renderCards(chordSheets, "chordsGrid");
+    renderCards(notationsList, "notationsGrid");
+  </script>
+</body>
+</html>
